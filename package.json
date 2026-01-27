@@ -1,0 +1,24 @@
+{
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "globals": "^17.1.0",
+    "prettier": "^3.0.0"
+  },
+  "name": "portfolio-manav-kaneria",
+  "version": "1.0.0",
+  "description": "Professional portfolio website built with vanilla HTML5, CSS3, and ES6+",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "format": "prettier --write \"**/*.{html,css,js}\"",
+    "lint": "eslint \"**/*.js\""
+  },
+  "keywords": [
+    "portfolio",
+    "vanilla-js",
+    "html5",
+    "css3"
+  ],
+  "author": "Manav Kaneria",
+  "license": "MIT"
+}

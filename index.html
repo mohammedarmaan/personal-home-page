@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Full-Stack Software Developer specializing in React, Node.js, and TypeScript. Building scalable solutions from backend to frontend."
+    />
+    <meta name="author" content="Manav Kaneria" />
+    <meta
+      name="keywords"
+      content="Manav Kaneria, Software Developer, Full-Stack, React, Node.js, TypeScript, Boston, Portfolio"
+    />
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico" />
+    <title>Manav Kaneria | Full-Stack Developer Portfolio</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="app" class="min-h-screen bg-background flex flex-col">
+      <!-- Navbar will be inserted here -->
+      <main class="flex-1 pt-16">
+        <!-- Hero Section -->
+        <section class="hero">
+          <div class="container mx-auto">
+            <div class="text-center mb-12 flex flex-col">
+              <div class="hero-badge">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+                <span>Available for opportunities</span>
+              </div>
+              <h1 class="hero-title">Manav Kaneria</h1>
+              <p class="hero-subtitle">
+                <span class="syntax-keyword">const</span>
+                <span class="syntax-variable"> role</span>
+                <span class="syntax-operator"> =</span>
+                <span class="syntax-string">
+                  "Full-Stack Software Developer"</span
+                >
+              </p>
+            </div>
+
+            <div>
+              <!-- Terminal will be inserted here -->
+              <div id="terminal-container"></div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <button class="scroll-indicator" id="scroll-to-about">
+              <span class="text-sm font-mono">scroll.down()</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <div id="about-section"></div>
+
+        <!-- Skill Constellation Section -->
+        <div id="skill-constellation-section"></div>
+
+        <!-- Featured Projects Section -->
+        <div id="featured-projects-section"></div>
+
+        <!-- Contact Section -->
+        <div id="contact-section"></div>
+      </main>
+      <!-- Footer will be inserted here -->
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

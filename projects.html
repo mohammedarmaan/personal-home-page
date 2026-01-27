@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of software development projects by Manav Kaneria - Full-Stack Developer"
+    />
+    <meta name="author" content="Manav Kaneria" />
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico" />
+    <title>Projects | Manav Kaneria</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div id="app" class="min-h-screen bg-background flex flex-col">
+      <!-- Navbar will be inserted here -->
+      <main class="flex-1 pt-16">
+        <section class="section min-h-screen">
+          <div class="container max-w-6xl">
+            <!-- Header -->
+            <div class="mb-12 fade-in">
+              <div class="flex items-center gap-3 mb-4">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="text-primary"
+                >
+                  <path
+                    d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+                  />
+                  <line x1="6" y1="7" x2="18" y2="7" />
+                  <line x1="6" y1="11" x2="18" y2="11" />
+                  <line x1="6" y1="15" x2="12" y2="15" />
+                </svg>
+                <h1 class="text-3xl md:text-4xl font-bold">
+                  <span class="text-primary">Projects</span>
+                </h1>
+              </div>
+              <p class="text-muted-foreground font-mono max-w-2xl">
+                <span class="syntax-comment"
+                  >// A collection of my work — from full-stack apps to ML
+                  systems</span
+                >
+              </p>
+            </div>
+
+            <!-- Filter -->
+            <div class="mb-12 fade-in" style="animation-delay: 0.3s">
+              <div class="flex items-center gap-4 mb-6">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="text-muted-foreground"
+                >
+                  <polygon
+                    points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
+                  />
+                </svg>
+                <span class="text-sm font-mono text-muted-foreground"
+                  >git checkout</span
+                >
+              </div>
+              <div class="flex flex-wrap gap-2" id="category-filters">
+                <!-- Filters will be inserted here -->
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="relative" id="projects-container">
+              <!-- Projects will be inserted here -->
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer will be inserted here -->
+    </div>
+
+    <script type="module" src="js/pages/projects.js"></script>
+  </body>
+</html>
