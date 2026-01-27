@@ -4,7 +4,6 @@
 **Course:** CS 5610 - Web Development  
 **Institution:** Northeastern University - Khoury College of Computer Sciences  
 **Semester:** Spring 2026  
-**Course Link:** [Insert Canvas Course URL]
 
 ## Project Objective
 
@@ -15,6 +14,10 @@ The website serves as both a course assignment and a functional portfolio for po
 ## Live Site
 
 Deployed at: [https://gititmanav.github.io/personal-home-page/](https://gititmanav.github.io/personal-home-page/)
+
+## Narration Video
+
+YouTube narration video with portfolio highlights: [https://youtu.be/bSuaDXjmpQs](https://youtu.be/bSuaDXjmpQs)
 
 ## Technologies Used
 
