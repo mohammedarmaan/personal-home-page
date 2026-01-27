@@ -1,29 +1,29 @@
 // Skill Constellation Component - Vanilla ES6+
 
-import { skills } from "../data/portfolio.js";
+import { skills } from '../data/portfolio.js';
 
 const allSkills = [
-  ...skills.languages.map((s) => ({ name: s, category: "languages" })),
-  ...skills.frameworks.map((s) => ({ name: s, category: "frameworks" })),
-  ...skills.cloud.map((s) => ({ name: s, category: "cloud" })),
-  ...skills.databases.map((s) => ({ name: s, category: "databases" })),
-  ...skills.tools.map((s) => ({ name: s, category: "tools" })),
+  ...skills.languages.map((s) => ({ name: s, category: 'languages' })),
+  ...skills.frameworks.map((s) => ({ name: s, category: 'frameworks' })),
+  ...skills.cloud.map((s) => ({ name: s, category: 'cloud' })),
+  ...skills.databases.map((s) => ({ name: s, category: 'databases' })),
+  ...skills.tools.map((s) => ({ name: s, category: 'tools' })),
 ];
 
 const categoryColors = {
-  languages: "hsl(291, 47%, 60%)",
-  frameworks: "hsl(48, 89%, 70%)",
-  cloud: "hsl(174, 62%, 55%)",
-  databases: "hsl(95, 38%, 62%)",
-  tools: "hsl(29, 54%, 61%)",
+  languages: 'hsl(291, 47%, 60%)',
+  frameworks: 'hsl(48, 89%, 70%)',
+  cloud: 'hsl(174, 62%, 55%)',
+  databases: 'hsl(95, 38%, 62%)',
+  tools: 'hsl(29, 54%, 61%)',
 };
 
 export function createSkillConstellation() {
-  const section = document.createElement("section");
-  section.className = "section relative overflow-hidden";
+  const section = document.createElement('section');
+  section.className = 'section relative overflow-hidden';
 
-  const container = document.createElement("div");
-  container.className = "container max-w-6xl";
+  const container = document.createElement('div');
+  container.className = 'container max-w-6xl';
 
   const width = 800;
   const height = 500;
@@ -98,7 +98,7 @@ export function createSkillConstellation() {
         </div>
       `,
         )
-        .join("")}
+        .join('')}
     </div>
     </div>
 
@@ -111,7 +111,7 @@ export function createSkillConstellation() {
             node.connections
               .map((targetIdx, j) => {
                 const target = nodes[targetIdx];
-                if (!target) return "";
+                if (!target) return '';
                 return `
               <line
                 x1="${node.x}"
@@ -127,9 +127,9 @@ export function createSkillConstellation() {
               />
             `;
               })
-              .join(""),
+              .join(''),
           )
-          .join("")}
+          .join('')}
 
         ${nodes
           .map((node, i) => {
@@ -149,7 +149,7 @@ export function createSkillConstellation() {
             </g>
           `;
           })
-          .join("")}
+          .join('')}
       </svg>
     </div>
 
@@ -160,7 +160,7 @@ export function createSkillConstellation() {
         .map(
           ([category, items]) => `
         <div class="bg-card rounded-lg border border-border p-4">
-          <h4 class="text-xs font-mono mb-2 uppercase" style="color: ${categoryColors[category] || "hsl(207, 90%, 61%)"};">
+          <h4 class="text-xs font-mono mb-2 uppercase" style="color: ${categoryColors[category] || 'hsl(207, 90%, 61%)'};">
             ${category}
           </h4>
           <ul class="space-y-1">
@@ -171,13 +171,13 @@ export function createSkillConstellation() {
               <li class="text-xs text-muted-foreground font-mono truncate">${item}</li>
             `,
               )
-              .join("")}
-            ${items.length > 4 ? `<li class="text-xs text-muted-foreground/50 font-mono">+${items.length - 4} more</li>` : ""}
+              .join('')}
+            ${items.length > 4 ? `<li class="text-xs text-muted-foreground/50 font-mono">+${items.length - 4} more</li>` : ''}
           </ul>
         </div>
       `,
         )
-        .join("")}
+        .join('')}
     </div>
   </div>
   `;
@@ -185,71 +185,71 @@ export function createSkillConstellation() {
   section.appendChild(container);
 
   // Add interactivity
-  const skillNodes = section.querySelectorAll(".skill-node");
-  const connectionLines = section.querySelectorAll(".connection-line");
+  const skillNodes = section.querySelectorAll('.skill-node');
+  const connectionLines = section.querySelectorAll('.connection-line');
   let hoveredSkill = null;
 
   skillNodes.forEach((node, i) => {
-    node.addEventListener("mouseenter", () => {
-      hoveredSkill = node.getAttribute("data-name");
-      const category = node.getAttribute("data-category");
+    node.addEventListener('mouseenter', () => {
+      hoveredSkill = node.getAttribute('data-name');
+      const category = node.getAttribute('data-category');
       const color = categoryColors[category];
 
       // Highlight node
-      node.setAttribute("r", "8");
+      node.setAttribute('r', '8');
       node.style.filter = `drop-shadow(0 0 8px ${color})`;
 
       // Highlight connections
       connectionLines.forEach((line) => {
-        const node1 = line.getAttribute("data-node-1");
-        const node2 = line.getAttribute("data-node-2");
+        const node1 = line.getAttribute('data-node-1');
+        const node2 = line.getAttribute('data-node-2');
         if (node1 === i.toString() || node2 === i.toString()) {
-          line.setAttribute("stroke", color);
-          line.setAttribute("stroke-width", "2");
-          line.setAttribute("stroke-opacity", "0.8");
+          line.setAttribute('stroke', color);
+          line.setAttribute('stroke-width', '2');
+          line.setAttribute('stroke-opacity', '0.8');
         }
       });
 
       // Show label
-      const svg = node.closest("svg");
+      const svg = node.closest('svg');
       const labelGroup = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "g",
+        'http://www.w3.org/2000/svg',
+        'g',
       );
-      labelGroup.setAttribute("class", "skill-label");
+      labelGroup.setAttribute('class', 'skill-label');
 
       const rect = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "rect",
+        'http://www.w3.org/2000/svg',
+        'rect',
       );
       rect.setAttribute(
-        "x",
-        (parseFloat(node.getAttribute("cx")) - 50).toString(),
+        'x',
+        (parseFloat(node.getAttribute('cx')) - 50).toString(),
       );
       rect.setAttribute(
-        "y",
-        (parseFloat(node.getAttribute("cy")) - 35).toString(),
+        'y',
+        (parseFloat(node.getAttribute('cy')) - 35).toString(),
       );
-      rect.setAttribute("width", "100");
-      rect.setAttribute("height", "24");
-      rect.setAttribute("rx", "4");
-      rect.setAttribute("fill", "hsl(220, 13%, 12%)");
-      rect.setAttribute("stroke", color);
-      rect.setAttribute("stroke-width", "1");
+      rect.setAttribute('width', '100');
+      rect.setAttribute('height', '24');
+      rect.setAttribute('rx', '4');
+      rect.setAttribute('fill', 'hsl(220, 13%, 12%)');
+      rect.setAttribute('stroke', color);
+      rect.setAttribute('stroke-width', '1');
 
       const text = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "text",
+        'http://www.w3.org/2000/svg',
+        'text',
       );
-      text.setAttribute("x", node.getAttribute("cx"));
+      text.setAttribute('x', node.getAttribute('cx'));
       text.setAttribute(
-        "y",
-        (parseFloat(node.getAttribute("cy")) - 19).toString(),
+        'y',
+        (parseFloat(node.getAttribute('cy')) - 19).toString(),
       );
-      text.setAttribute("text-anchor", "middle");
-      text.setAttribute("fill", "hsl(220, 9%, 87%)");
-      text.setAttribute("font-size", "12");
-      text.setAttribute("font-family", "Fira Code, monospace");
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('fill', 'hsl(220, 9%, 87%)');
+      text.setAttribute('font-size', '12');
+      text.setAttribute('font-family', 'Fira Code, monospace');
       text.textContent = hoveredSkill;
 
       labelGroup.appendChild(rect);
@@ -257,22 +257,22 @@ export function createSkillConstellation() {
       svg.appendChild(labelGroup);
     });
 
-    node.addEventListener("mouseleave", () => {
+    node.addEventListener('mouseleave', () => {
       hoveredSkill = null;
 
       // Reset node
-      node.setAttribute("r", "6");
-      node.style.filter = "none";
+      node.setAttribute('r', '6');
+      node.style.filter = 'none';
 
       // Reset connections
       connectionLines.forEach((line) => {
-        line.setAttribute("stroke", "hsl(220, 13%, 20%)");
-        line.setAttribute("stroke-width", "1");
-        line.setAttribute("stroke-opacity", "0.3");
+        line.setAttribute('stroke', 'hsl(220, 13%, 20%)');
+        line.setAttribute('stroke-width', '1');
+        line.setAttribute('stroke-opacity', '0.3');
       });
 
       // Remove label
-      const label = section.querySelector(".skill-label");
+      const label = section.querySelector('.skill-label');
       if (label) {
         label.remove();
       }

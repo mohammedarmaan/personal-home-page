@@ -1,16 +1,16 @@
 // Navbar Component - Vanilla ES6+
 
-import { personalInfo } from "../data/portfolio.js";
+import { personalInfo } from '../data/portfolio.js';
 
 const navLinks = [
-  { path: "index.html", label: "Home", icon: "~" },
-  { path: "projects.html", label: "Projects", icon: "./projects" },
-  { path: "experience.html", label: "Experience", icon: "./experience" },
+  { path: 'index.html', label: 'Home', icon: '~' },
+  { path: 'projects.html', label: 'Projects', icon: './projects' },
+  { path: 'experience.html', label: 'Experience', icon: './experience' },
 ];
 
 export function createNavbar() {
-  const navbar = document.createElement("nav");
-  navbar.className = "navbar";
+  const navbar = document.createElement('nav');
+  navbar.className = 'navbar';
 
   const currentPath = window.location.pathname;
 
@@ -34,16 +34,16 @@ export function createNavbar() {
             .map((link) => {
               const isActive =
                 currentPath.endsWith(link.path) ||
-                (currentPath.endsWith("/") && link.path === "index.html") ||
-                (currentPath.endsWith("/index.html") &&
-                  link.path === "index.html");
+                (currentPath.endsWith('/') && link.path === 'index.html') ||
+                (currentPath.endsWith('/index.html') &&
+                  link.path === 'index.html');
               return `
-              <a href="${link.path}" class="nav-link ${isActive ? "active" : ""}">
+              <a href="${link.path}" class="nav-link ${isActive ? 'active' : ''}">
                 ${link.icon}
               </a>
             `;
             })
-            .join("")}
+            .join('')}
         </div>
 
         <!-- Social Links -->
@@ -95,17 +95,17 @@ export function createNavbar() {
             .map((link) => {
               const isActive =
                 currentPath.endsWith(link.path) ||
-                (currentPath.endsWith("/") && link.path === "index.html") ||
-                (currentPath.endsWith("/index.html") &&
-                  link.path === "index.html");
+                (currentPath.endsWith('/') && link.path === 'index.html') ||
+                (currentPath.endsWith('/index.html') &&
+                  link.path === 'index.html');
               return `
-              <a href="${link.path}" class="mobile-nav-link ${isActive ? "active" : ""}">
+              <a href="${link.path}" class="mobile-nav-link ${isActive ? 'active' : ''}">
                 <span class="text-muted-foreground">$ cd </span>
                 ${link.icon}
               </a>
             `;
             })
-            .join("")}
+            .join('')}
           <div class="flex items-center gap-4 pt-4 border-t border-border mt-4">
             <a href="${personalInfo.github}" target="_blank" rel="noopener noreferrer" 
                class="p-2 text-muted-foreground hover:text-primary transition-colors">
@@ -133,24 +133,24 @@ export function createNavbar() {
   `;
 
   // Mobile menu toggle
-  const menuBtn = navbar.querySelector("#mobile-menu-btn");
-  const mobileMenu = navbar.querySelector("#mobile-menu");
-  const menuIcon = navbar.querySelector("#menu-icon");
-  const closeIcon = navbar.querySelector("#close-icon");
+  const menuBtn = navbar.querySelector('#mobile-menu-btn');
+  const mobileMenu = navbar.querySelector('#mobile-menu');
+  const menuIcon = navbar.querySelector('#menu-icon');
+  const closeIcon = navbar.querySelector('#close-icon');
 
-  menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
-    menuIcon.classList.toggle("hidden");
-    closeIcon.classList.toggle("hidden");
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuIcon.classList.toggle('hidden');
+    closeIcon.classList.toggle('hidden');
   });
 
   // Close mobile menu when clicking a link
-  const mobileLinks = navbar.querySelectorAll(".mobile-nav-link");
+  const mobileLinks = navbar.querySelectorAll('.mobile-nav-link');
   mobileLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu.classList.remove("open");
-      menuIcon.classList.remove("hidden");
-      closeIcon.classList.add("hidden");
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
     });
   });
 

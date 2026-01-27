@@ -1,49 +1,49 @@
 // Skills Page - ES6 Module (AI-generated page)
 
-import { createNavbar } from "../components/navbar.js";
-import { createFooter } from "../components/footer.js";
-import { skills } from "../data/portfolio.js";
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+import { skills } from '../data/portfolio.js';
 
 const skillCategories = {
   languages: {
-    title: "Programming Languages",
-    icon: "💻",
-    color: "hsl(291, 47%, 60%)",
+    title: 'Programming Languages',
+    icon: '💻',
+    color: 'hsl(291, 47%, 60%)',
   },
   frameworks: {
-    title: "Frameworks & Libraries",
-    icon: "⚡",
-    color: "hsl(48, 89%, 70%)",
+    title: 'Frameworks & Libraries',
+    icon: '⚡',
+    color: 'hsl(48, 89%, 70%)',
   },
   cloud: {
-    title: "Cloud & DevOps",
-    icon: "☁️",
-    color: "hsl(174, 62%, 55%)",
+    title: 'Cloud & DevOps',
+    icon: '☁️',
+    color: 'hsl(174, 62%, 55%)',
   },
   databases: {
-    title: "Databases",
-    icon: "🗄️",
-    color: "hsl(95, 38%, 62%)",
+    title: 'Databases',
+    icon: '🗄️',
+    color: 'hsl(95, 38%, 62%)',
   },
   tools: {
-    title: "Tools & Technologies",
-    icon: "🛠️",
-    color: "hsl(29, 54%, 61%)",
+    title: 'Tools & Technologies',
+    icon: '🛠️',
+    color: 'hsl(29, 54%, 61%)',
   },
   practices: {
-    title: "Best Practices",
-    icon: "📋",
-    color: "hsl(207, 90%, 61%)",
+    title: 'Best Practices',
+    icon: '📋',
+    color: 'hsl(207, 90%, 61%)',
   },
   concepts: {
-    title: "Core Concepts",
-    icon: "🧠",
-    color: "hsl(291, 47%, 60%)",
+    title: 'Core Concepts',
+    icon: '🧠',
+    color: 'hsl(291, 47%, 60%)',
   },
 };
 
 function init() {
-  const app = document.getElementById("app");
+  const app = document.getElementById('app');
   if (!app) return;
 
   // Insert navbar and footer
@@ -54,14 +54,14 @@ function init() {
   app.appendChild(footer);
 
   // Render skills
-  const container = document.getElementById("skills-container");
+  const container = document.getElementById('skills-container');
   if (container) {
     container.innerHTML = Object.entries(skills)
       .map(([category, items], index) => {
         const categoryInfo = skillCategories[category] || {
           title: category.charAt(0).toUpperCase() + category.slice(1),
-          icon: "📦",
-          color: "hsl(207, 90%, 61%)",
+          icon: '📦',
+          color: 'hsl(207, 90%, 61%)',
         };
 
         return `
@@ -84,17 +84,17 @@ function init() {
               </li>
             `,
               )
-              .join("")}
+              .join('')}
           </ul>
         </div>
       `;
       })
-      .join("");
+      .join('');
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
 }

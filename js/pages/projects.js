@@ -1,20 +1,20 @@
 // Projects Page - ES6 Module
 
-import { createNavbar } from "../components/navbar.js";
-import { createFooter } from "../components/footer.js";
-import { projects } from "../data/portfolio.js";
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+import { projects } from '../data/portfolio.js';
 
-const categories = ["all", "desktop", "fullstack", "ml", "frontend"];
+const categories = ['all', 'desktop', 'fullstack', 'ml', 'frontend'];
 const categoryEmojis = {
-  all: "🌟",
-  desktop: "💻",
-  fullstack: "🚀",
-  ml: "🤖",
-  frontend: "🎨",
+  all: '🌟',
+  desktop: '💻',
+  fullstack: '🚀',
+  ml: '🤖',
+  frontend: '🎨',
 };
 
 function init() {
-  const app = document.getElementById("app");
+  const app = document.getElementById('app');
   if (!app) return;
 
   // Insert navbar and footer
@@ -24,10 +24,10 @@ function init() {
   const footer = createFooter();
   app.appendChild(footer);
 
-  let activeCategory = "all";
+  let activeCategory = 'all';
 
   // Render filters
-  const filtersContainer = document.getElementById("category-filters");
+  const filtersContainer = document.getElementById('category-filters');
   if (filtersContainer) {
     filtersContainer.innerHTML = categories
       .map(
@@ -35,8 +35,8 @@ function init() {
       <button
         class="category-filter px-4 py-2 rounded-lg font-mono text-sm flex items-center gap-2 transition-all ${
           activeCategory === category
-            ? "bg-primary text-primary-foreground"
-            : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground'
         }"
         data-category="${category}"
       >
@@ -45,12 +45,12 @@ function init() {
       </button>
     `,
       )
-      .join("");
+      .join('');
 
     // Filter click handlers
-    filtersContainer.querySelectorAll(".category-filter").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.getAttribute("data-category");
+    filtersContainer.querySelectorAll('.category-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category');
         renderProjects();
         updateFilters();
       });
@@ -59,15 +59,15 @@ function init() {
 
   function updateFilters() {
     const filteredProjects =
-      activeCategory === "all"
+      activeCategory === 'all'
         ? projects
         : projects.filter((p) => p.category === activeCategory);
 
-    filtersContainer.querySelectorAll(".category-filter").forEach((btn) => {
-      const category = btn.getAttribute("data-category");
+    filtersContainer.querySelectorAll('.category-filter').forEach((btn) => {
+      const category = btn.getAttribute('data-category');
       if (category === activeCategory) {
         btn.className =
-          "category-filter px-4 py-2 rounded-lg font-mono text-sm flex items-center gap-2 transition-all bg-primary text-primary-foreground";
+          'category-filter px-4 py-2 rounded-lg font-mono text-sm flex items-center gap-2 transition-all bg-primary text-primary-foreground';
         btn.innerHTML = `
           <span>${categoryEmojis[category]}</span>
           <span>${category}</span>
@@ -75,7 +75,7 @@ function init() {
         `;
       } else {
         btn.className =
-          "category-filter px-4 py-2 rounded-lg font-mono text-sm flex items-center gap-2 transition-all bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground";
+          'category-filter px-4 py-2 rounded-lg font-mono text-sm flex items-center gap-2 transition-all bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground';
         btn.innerHTML = `
           <span>${categoryEmojis[category]}</span>
           <span>${category}</span>
@@ -85,11 +85,11 @@ function init() {
   }
 
   function renderProjects() {
-    const container = document.getElementById("projects-container");
+    const container = document.getElementById('projects-container');
     if (!container) return;
 
     const filteredProjects =
-      activeCategory === "all"
+      activeCategory === 'all'
         ? projects
         : projects.filter((p) => p.category === activeCategory);
 
@@ -125,7 +125,7 @@ function init() {
                       </svg>
                     </a>
                   `
-                      : ""
+                      : ''
                   }
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted-foreground">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -154,7 +154,7 @@ function init() {
                         </div>
                       `,
                         )
-                        .join("")}
+                        .join('')}
                     </div>
                     <div class="flex flex-wrap gap-2">
                       ${project.tech
@@ -165,7 +165,7 @@ function init() {
                         </span>
                       `,
                         )
-                        .join("")}
+                        .join('')}
                     </div>
                   </div>
                 </div>
@@ -174,7 +174,7 @@ function init() {
           </div>
         `,
           )
-          .join("")}
+          .join('')}
         <div class="relative pl-8 pt-8 md:pl-12">
           <div class="absolute left-4 md:left-8 top-0 w-0.5 h-8 bg-gradient-to-b from-border to-transparent"></div>
           <p class="text-sm font-mono text-muted-foreground">
@@ -189,8 +189,8 @@ function init() {
   updateFilters();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
 }

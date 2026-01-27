@@ -1,11 +1,11 @@
 // Experience Page - ES6 Module
 
-import { createNavbar } from "../components/navbar.js";
-import { createFooter } from "../components/footer.js";
-import { experience, education } from "../data/portfolio.js";
+import { createNavbar } from '../components/navbar.js';
+import { createFooter } from '../components/footer.js';
+import { experience, education } from '../data/portfolio.js';
 
 function init() {
-  const app = document.getElementById("app");
+  const app = document.getElementById('app');
   if (!app) return;
 
   // Insert navbar and footer
@@ -16,7 +16,7 @@ function init() {
   app.appendChild(footer);
 
   // Render work experience
-  const workContainer = document.getElementById("work-experience");
+  const workContainer = document.getElementById('work-experience');
   if (workContainer) {
     workContainer.innerHTML = `
       <div class="flex items-center gap-3 mb-8 fade-in" style="animation-delay: 0.2s;">
@@ -69,9 +69,9 @@ function init() {
                 </div>
                 <div class="mt-3">
                   <span class="inline-block px-2 py-1 text-xs font-mono rounded ${
-                    job.type === "full-time"
-                      ? "bg-primary/10 text-primary"
-                      : "bg-accent/10 text-accent"
+                    job.type === 'full-time'
+                      ? 'bg-primary/10 text-primary'
+                      : 'bg-accent/10 text-accent'
                   }">
                     ${job.type}
                   </span>
@@ -100,20 +100,20 @@ function init() {
                             </span>
                           `,
                             )
-                            .join("")}
+                            .join('')}
                         </div>
                       </div>
                     </div>
                   `,
                     )
-                    .join("")}
+                    .join('')}
                 </div>
               </div>
             </div>
           </div>
         `,
           )
-          .join("")}
+          .join('')}
       </div>
 
       <p class="font-mono text-muted-foreground pl-6 md:pl-12 mt-4 fade-in" style="animation-delay: 0.8s;">
@@ -123,7 +123,7 @@ function init() {
   }
 
   // Render education
-  const educationContainer = document.getElementById("education");
+  const educationContainer = document.getElementById('education');
   if (educationContainer) {
     educationContainer.innerHTML = `
       <div class="flex items-center gap-3 mb-8 fade-in" style="animation-delay: 0.9s;">
@@ -149,7 +149,7 @@ function init() {
                 <h3 class="font-semibold text-foreground">${edu.institution}</h3>
                 <p class="text-primary text-sm">${edu.degree}</p>
               </div>
-              ${edu.current ? '<span class="px-2 py-1 bg-primary/10 text-primary text-xs font-mono rounded animate-pulse">current</span>' : ""}
+              ${edu.current ? '<span class="px-2 py-1 bg-primary/10 text-primary text-xs font-mono rounded animate-pulse">current</span>' : ''}
             </div>
             <div class="space-y-2 text-sm text-muted-foreground">
               <div class="flex items-center gap-2">
@@ -168,7 +168,7 @@ function init() {
                 </svg>
                 <span>${edu.location}</span>
               </div>
-              ${edu.gpa ? `<p class="syntax-number font-mono">GPA: ${edu.gpa}</p>` : ""}
+              ${edu.gpa ? `<p class="syntax-number font-mono">GPA: ${edu.gpa}</p>` : ''}
             </div>
             <div class="mt-4 pt-4 border-t border-border">
               <p class="text-xs text-muted-foreground mb-2">Relevant Coursework:</p>
@@ -182,14 +182,14 @@ function init() {
                   </span>
                 `,
                   )
-                  .join("")}
-                ${edu.coursework.length > 3 ? `<span class="px-2 py-0.5 text-xs text-muted-foreground/50">+${edu.coursework.length - 3}</span>` : ""}
+                  .join('')}
+                ${edu.coursework.length > 3 ? `<span class="px-2 py-0.5 text-xs text-muted-foreground/50">+${edu.coursework.length - 3}</span>` : ''}
               </div>
             </div>
           </div>
         `,
           )
-          .join("")}
+          .join('')}
       </div>
 
       <p class="font-mono text-muted-foreground pl-6 md:pl-12 mt-4 fade-in" style="animation-delay: 1.2s;">
@@ -199,8 +199,8 @@ function init() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
 }

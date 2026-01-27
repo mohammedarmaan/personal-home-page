@@ -1,10 +1,10 @@
 // Footer Component - Vanilla ES6+
 
-import { personalInfo } from "../data/portfolio.js";
+import { personalInfo } from '../data/portfolio.js';
 
 export function createFooter() {
-  const footer = document.createElement("footer");
-  footer.className = "footer";
+  const footer = document.createElement('footer');
+  footer.className = 'footer';
 
   footer.innerHTML = `
     <div class="container">
@@ -85,9 +85,9 @@ export function createFooter() {
   `;
 
   // Scroll to top functionality
-  const scrollBtn = footer.querySelector("#scroll-to-top");
-  scrollBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollBtn = footer.querySelector('#scroll-to-top');
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   return footer;

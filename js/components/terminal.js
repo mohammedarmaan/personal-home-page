@@ -1,8 +1,8 @@
 // Terminal Component - Vanilla ES6+ (Static Display)
 
 export function createTerminal() {
-  const terminal = document.createElement("div");
-  terminal.className = "terminal w-full max-w-3xl mx-auto";
+  const terminal = document.createElement('div');
+  terminal.className = 'terminal w-full max-w-3xl mx-auto';
 
   terminal.innerHTML = `
     <div class="terminal-header">

@@ -1,10 +1,10 @@
 // Hero Info Boxes Component - Vanilla ES6+
 
-import { personalInfo, skills } from "../data/portfolio.js";
+import { personalInfo, skills } from '../data/portfolio.js';
 
 export function createHeroInfoBoxes() {
-  const container = document.createElement("div");
-  container.className = "hero-info-container";
+  const container = document.createElement('div');
+  container.className = 'hero-info-container';
 
   // Combine all skills for display
   const allSkills = [
@@ -68,7 +68,7 @@ export function createHeroInfoBoxes() {
               </div>
             `,
               )
-              .join("")}
+              .join('')}
           </div>
         </div>
       </div>

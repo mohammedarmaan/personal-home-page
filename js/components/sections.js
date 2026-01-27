@@ -6,12 +6,12 @@ import {
   skills,
   projects,
   experience,
-} from "../data/portfolio.js";
+} from '../data/portfolio.js';
 
 export function createAboutSection() {
-  const section = document.createElement("section");
-  section.id = "about";
-  section.className = "section";
+  const section = document.createElement('section');
+  section.id = 'about';
+  section.className = 'section';
 
   section.innerHTML = `
     <div class="container max-w-5xl">
@@ -83,15 +83,15 @@ export function createAboutSection() {
                     <h4 class="font-semibold text-foreground">${edu.institution}</h4>
                     <p class="text-sm text-muted-foreground">${edu.degree}</p>
                   </div>
-                  ${edu.current ? '<span class="px-2 py-1 bg-primary/10 text-primary text-xs font-mono rounded">current</span>' : ""}
+                  ${edu.current ? '<span class="px-2 py-1 bg-primary/10 text-primary text-xs font-mono rounded">current</span>' : ''}
                 </div>
                 <p class="text-xs text-muted-foreground mt-2 font-mono">${edu.period}</p>
-                ${edu.gpa ? `<p class="text-xs syntax-number mt-1 font-mono">GPA: ${edu.gpa}</p>` : ""}
+                ${edu.gpa ? `<p class="text-xs syntax-number mt-1 font-mono">GPA: ${edu.gpa}</p>` : ''}
               </div>
             </div>
           `,
             )
-            .join("")}
+            .join('')}
         </div>
       </div>
     </div>
@@ -101,15 +101,15 @@ export function createAboutSection() {
 }
 
 export function createFeaturedProjectsSection() {
-  const section = document.createElement("section");
-  section.className = "section bg-card/30";
+  const section = document.createElement('section');
+  section.className = 'section bg-card/30';
 
   const featuredProjects = projects.filter((p) => p.featured);
   const categoryIcons = {
-    desktop: "💻",
-    fullstack: "🚀",
-    ml: "🤖",
-    frontend: "🎨",
+    desktop: '💻',
+    fullstack: '🚀',
+    ml: '🤖',
+    frontend: '🎨',
   };
 
   section.innerHTML = `
@@ -152,7 +152,7 @@ export function createFeaturedProjectsSection() {
                     </svg>
                   </a>
                 `
-                    : ""
+                    : ''
                 }
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted-foreground">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -174,7 +174,7 @@ export function createFeaturedProjectsSection() {
                   </li>
                 `,
                   )
-                  .join("")}
+                  .join('')}
               </ul>
               <div class="project-tech">
                 ${project.tech
@@ -183,13 +183,13 @@ export function createFeaturedProjectsSection() {
                   <span class="tech-badge">${tech}</span>
                 `,
                   )
-                  .join("")}
+                  .join('')}
               </div>
             </div>
           </div>
         `,
           )
-          .join("")}
+          .join('')}
       </div>
 
       <div class="mt-12 text-center fade-in" style="animation-delay: 0.5s;">
@@ -208,9 +208,9 @@ export function createFeaturedProjectsSection() {
 }
 
 export function createContactSection() {
-  const section = document.createElement("section");
-  section.id = "contact";
-  section.className = "section";
+  const section = document.createElement('section');
+  section.id = 'contact';
+  section.className = 'section';
 
   section.innerHTML = `
     <div class="container max-w-4xl">
@@ -343,14 +343,14 @@ export function createContactSection() {
   `;
 
   // Form submission handler
-  const form = section.querySelector("#contact-form");
-  form.addEventListener("submit", async (e) => {
+  const form = section.querySelector('#contact-form');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const button = form.querySelector('button[type="submit"]');
     const originalText = button.innerHTML;
 
     button.disabled = true;
-    button.innerHTML = "<span>sending...</span>";
+    button.innerHTML = '<span>sending...</span>';
 
     // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
