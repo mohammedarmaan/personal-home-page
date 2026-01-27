@@ -12,13 +12,9 @@ This project is a professional portfolio website built as part of the Web Develo
 
 The website serves as both a course assignment and a functional portfolio for potential employers and recruiters.
 
-## Screenshot
-
-![Portfolio Homepage](screenshot.png)
-
 ## Live Site
 
-Deployed at: [https://manavkaneria.github.io/portfolio](https://manavkaneria.github.io/portfolio)
+Deployed at: [https://gititmanav.github.io/personal-home-page/](https://gititmanav.github.io/personal-home-page/)
 
 ## Technologies Used
 
