@@ -29,7 +29,7 @@ YouTube narration video with portfolio highlights: [https://youtu.be/bSuaDXjmpQs
 ## Project Structure
 
 ```
-portfolio/
+personal-home-page/
 ├── index.html                  # Homepage (AI-generated)
 ├── projects.html               # Projects listing page
 ├── experience.html             # Work experience page
